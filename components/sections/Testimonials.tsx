@@ -2,7 +2,6 @@
 
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
 
 type TestimonialProps = {
   quote: string;
@@ -185,7 +184,7 @@ export default function Testimonials() {
           <div className="flex justify-center mt-10 space-x-6">
             <motion.button 
               onClick={prevTestimonial}
-              whileHover={{ scale: 1.1, backgroundColor: "#f4f4f4" } as any}
+              whileHover={{ scale: 1.1, backgroundColor: "#f4f4f4" }}
               whileTap={{ scale: 0.95 }}
               onFocus={() => setAutoplay(false)}
               className="w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center border border-gray-200 text-movelo-blue"
@@ -204,7 +203,7 @@ export default function Testimonials() {
                     setCurrentIndex(index);
                     setAutoplay(false);
                   }}
-                  whileHover={{ scale: 1.2 } as any}
+                  whileHover={{ scale: 1.2 }}
                   whileTap={{ scale: 0.9 }}
                   className={`w-4 h-4 rounded-full transition-all duration-300 ${index === currentIndex ? 'bg-movelo-yellow scale-125' : 'bg-gray-300'}`}
                   aria-label={`Ir al testimonio ${index + 1}`}
@@ -214,7 +213,7 @@ export default function Testimonials() {
             
             <motion.button 
               onClick={nextTestimonial}
-              whileHover={{ scale: 1.1, backgroundColor: "#f4f4f4" } as any}
+              whileHover={{ scale: 1.1, backgroundColor: "#f4f4f4" }}
               whileTap={{ scale: 0.95 }}
               onFocus={() => setAutoplay(false)}
               className="w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center border border-gray-200 text-movelo-blue"
@@ -235,7 +234,7 @@ export default function Testimonials() {
         >
           <h3 className="text-2xl font-bold mb-6 text-movelo-blue">¿Listo para transformar tus entregas?</h3>
           <motion.button 
-            whileHover={{ scale: 1.05 } as any}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
             className="btn-primary px-8 py-3 text-lg font-medium inline-flex items-center gap-2"
           >
