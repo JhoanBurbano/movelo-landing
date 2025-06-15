@@ -8,11 +8,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'movelo-blue': '#003670',
-        'movelo-yellow': '#FFBE00',
-        'movelo-lime': '#A9D800',
-        'movelo-light': '#FFFFFF',
-        'movelo-gray': '#EEEEEE',
+        movelo: {
+          blue: 'var(--color-movelo-blue)',
+          yellow: 'var(--color-movelo-yellow)',
+          lime: 'var(--color-movelo-lime)',
+          light: 'var(--color-movelo-light)',
+          gray: 'var(--color-movelo-gray)',
+        },
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

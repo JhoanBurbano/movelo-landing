@@ -1,18 +1,15 @@
 /* Tailwind CSS directives */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
+@theme {
   --background: #ffffff;
-  --foreground: #003670;
   --foreground: #171717;
-
-  --movelo-blue: #003670;
-  --movelo-yellow: #FFBE00;
-  --movelo-lime: #A9D800;
-  --movelo-light: #FFFFFF;
-  --movelo-gray: #EEEEEE;
+  
+  --color-movelo-blue: #003670;
+  --color-movelo-yellow: #FFBE00;
+  --color-movelo-lime: #A9D800;
+  --color-movelo-light: #FFFFFF;
+  --color-movelo-gray: #EEEEEE;
 }
 
 /* Base styles */
@@ -22,26 +19,47 @@ html {
   }
 
 body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-geist-sans), Arial, sans-serif;
-  }
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
 
 
-@layer components {
-  .container {
-    @apply px-4 mx-auto max-w-7xl;
-  }
+/* Component styles */
+.container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem; /* max-w-7xl = 80rem/1280px in Tailwind */
+}
 
-  .btn {
-    @apply px-6 py-3 rounded-full font-medium transition-all duration-300;
-  }
+.btn {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition-property: all;
+  transition-duration: 300ms;
+}
 
-  .btn-primary {
-    @apply bg-movelo-yellow text-movelo-blue hover:bg-opacity-90;
-  }
+.btn-primary {
+  background-color: var(--color-movelo-yellow);
+  color: var(--color-movelo-blue);
+}
 
-  .btn-secondary {
-    @apply bg-white text-movelo-blue border border-movelo-blue hover:bg-movelo-gray;
-  }
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: var(--color-movelo-light);
+  color: var(--color-movelo-blue);
+  border: 1px solid var(--color-movelo-blue);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-movelo-gray);
 }
