@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Movelo Landing Page
 
-## Getting Started
+**Movelo** es una solución tecnológica que conecta pequeños comercios con domiciliarios cercanos, optimizando rutas de entrega y eliminando comisiones abusivas. Esta landing page está diseñada para captar nuevos negocios, inversionistas y repartidores interesados, con animaciones modernas, métricas reales y diseño responsive.
 
-First, run the development server:
+---
+
+## 🧩 Tecnologías usadas
+
+- **Next.js 14 (App Router)**
+- **TypeScript**
+- **Tailwind CSS**
+- **Framer Motion** (animaciones)
+- **countup.js** (métricas animadas)
+- **Vercel** (hosting recomendado)
+
+---
+
+## 📦 Instalación
 
 ```bash
+git clone https://github.com/TU_USUARIO/movelo-landing.git
+cd movelo-landing
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔍 Estructura de carpetas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+src/
+├── app/               # App Router pages
+│   ├── layout.tsx     # Layout global
+│   └── page.tsx       # Home page (landing)
+├── components/        # Componentes reutilizables
+│   ├── Hero.tsx
+│   ├── Features.tsx
+│   ├── Stats.tsx
+│   ├── CTA.tsx
+├── assets/            # Imágenes, logos, íconos
+├── styles/            # Tailwind config y globals
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📲 Secciones de la página
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Sección    | Descripción                                            |
+| ---------- | ------------------------------------------------------ |
+| `Hero`     | Logo, eslogan y llamado a la acción inicial            |
+| `Features` | Beneficios clave con animaciones                       |
+| `Stats`    | Métricas reales animadas (pedidos, tiempos, comercios) |
+| `CTA`      | Llamado final para registro, inversión o contacto      |
+| `Footer`   | Enlaces, redes, contacto rápido (WhatsApp / email)     |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🎨 Branding
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Azul oscuro: `#003670`
+- Amarillo Movelo: `#FFBE00`
+- Verde lima acción: `#A9D800`
+- Blanco puro: `#FFFFFF`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Tipografía recomendada: `Poppins` o `Manrope` (Google Fonts)
+
+---
+
+## 🌐 Deployment
+
+```bash
+npm run build
+npm run start
+```
+
+En producción, se recomienda desplegar con [**Vercel**](https://vercel.com/), compatible con rutas dinámicas y SSR.
+
+---
+
+## ✨ Contribuciones
+
+Si deseas colaborar en el diseño, desarrollo o integración de formularios externos (ej. Typeform, Hubspot, Airtable), haz un PR o contacta directamente a:
+
+**Jhoan Burbano**  
+📧 movelo.contacto@gmail.com  
+🌍 [www.movelo.co](https://www.movelo.co)
+
+---
+
+## 🔐 Licencia
+
+Este proyecto es de código privado y está protegido como propiedad intelectual de Jhoan Burbano y Movelo SAS.
