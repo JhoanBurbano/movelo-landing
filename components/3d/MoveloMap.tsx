@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader';
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry';
+import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
+import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 
 export default function MoveloMap() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -125,7 +126,7 @@ export default function MoveloMap() {
         font,
         size: 0.6,
         height: 0.05,
-      });
+      } as any);
       const textMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.5 });
       textMesh = new THREE.Mesh(textGeo, textMat);
       textGeo.center();
@@ -153,7 +154,7 @@ export default function MoveloMap() {
 
       if (textMesh) {
         textMesh.position.y = 3 + Math.sin(elapsed * 2) * 0.2;
-        textMesh.material.emissiveIntensity = 0.4 + Math.sin(elapsed * 3) * 0.2;
+        (textMesh.material as any).emissiveIntensity = 0.4 + Math.sin(elapsed * 3) * 0.2;
       }
 
       hubBuildings.forEach((hub, idx) => {
