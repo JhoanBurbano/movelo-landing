@@ -1,121 +1,113 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { LuMenu, LuX } from 'react-icons/lu';
+import Logo from '@/components/ui/Logo';
+import { track } from '@/lib/analytics';
+
+const links = [
+  { href: '/#que-es', label: '¿Qué es Movelo?' },
+  { href: '/#beneficios', label: 'Beneficios' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/pitch', label: 'Inversionistas' },
+];
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-movelo-blue/90 backdrop-blur-sm">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link href="/" className="flex items-center space-x-2">
-            <Image 
-              src="/logo.svg" 
-              alt="Movelo Logo" 
-              width={120} 
-              height={40} 
-              className="h-10 w-auto"
-              priority
-            />
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        scrolled || open ? 'bg-movelo-blue/95 shadow-lg shadow-black/10 backdrop-blur' : 'bg-movelo-blue'
+      }`}
+    >
+      <nav className="container flex h-16 items-center justify-between gap-4 md:h-20" aria-label="Principal">
+        <Logo onClick={close} />
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="nav-link text-sm font-medium text-white/85 hover:text-white">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <Link
+            href="/#contacto"
+            className="btn btn-primary px-4 py-2 text-sm sm:px-5 sm:py-2.5"
+            onClick={() => track('cta_principal_click', { ubicacion: 'navbar' })}
+          >
+            Empieza gratis
           </Link>
-        </motion.div>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          <NavLink href="#about">¿Qué es Movelo?</NavLink>
-          <NavLink href="#benefits">Beneficios</NavLink>
-          <NavLink href="#metrics">Métricas</NavLink>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Link 
-              href="#cta" 
-              className="bg-movelo-yellow text-movelo-blue px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition"
-            >
-              Empieza gratis
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Mobile menu button */}
-        <div className="md:hidden">
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-movelo-light focus:outline-none"
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 md:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setOpen((v) => !v)}
           >
-            <svg 
-              className="w-6 h-6" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24" 
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {open ? <LuX className="h-6 w-6" /> : <LuMenu className="h-6 w-6" />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-movelo-blue"
-        >
-          <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-            <MobileNavLink href="#about" onClick={() => setIsMenuOpen(false)}>¿Qué es Movelo?</MobileNavLink>
-            <MobileNavLink href="#benefits" onClick={() => setIsMenuOpen(false)}>Beneficios</MobileNavLink>
-            <MobileNavLink href="#metrics" onClick={() => setIsMenuOpen(false)}>Métricas</MobileNavLink>
-            <Link 
-              href="#cta" 
-              className="bg-movelo-yellow text-movelo-blue px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition text-center"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Empieza gratis
-            </Link>
-          </div>
-        </motion.div>
-      )}
-    </nav>
-  );
-}
-
-function NavLink({ href, children }: { href: string, children: React.ReactNode }) {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-    >
-      <Link href={href} className="text-movelo-light hover:text-movelo-yellow transition">
-        {children}
-      </Link>
-    </motion.div>
-  );
-}
-
-function MobileNavLink({ href, onClick, children }: { href: string, onClick: () => void, children: React.ReactNode }) {
-  return (
-    <Link 
-      href={href} 
-      className="text-movelo-light hover:text-movelo-yellow transition block py-2" 
-      onClick={onClick}
-    >
-      {children}
-    </Link>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-movil"
+            initial={{ height: 0 }}
+            animate={{ height: 'auto' }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-white/10 md:hidden"
+          >
+            <ul className="container flex flex-col gap-1 py-4">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={close} className="block rounded-lg px-3 py-3 text-base font-medium text-white hover:bg-white/10">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-2">
+                <Link
+                  href="/#contacto"
+                  onClick={() => {
+                    close();
+                    track('cta_principal_click', { ubicacion: 'menu_movil' });
+                  }}
+                  className="btn btn-primary w-full"
+                >
+                  Empieza gratis
+                </Link>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

@@ -1,93 +1,61 @@
-# 🚀 Movelo Landing Page
+# Movelo — landing
 
-**Movelo** es una solución tecnológica que conecta pequeños comercios con domiciliarios cercanos, optimizando rutas de entrega y eliminando comisiones abusivas. Esta landing page está diseñada para captar nuevos negocios, inversionistas y repartidores interesados, con animaciones modernas, métricas reales y diseño responsive.
+Landing de **Movelo**, la plataforma que conecta pequeños comercios con repartidores cercanos, optimiza rutas y avisa al cliente final por WhatsApp.
 
----
+Producción: https://movelo-landing.vercel.app
 
-## 🧩 Tecnologías usadas
+## Stack
 
-- **Next.js 14 (App Router)**
-- **TypeScript**
-- **Tailwind CSS**
-- **Framer Motion** (animaciones)
-- **countup.js** (métricas animadas)
-- **Vercel** (hosting recomendado)
+- Next.js 15 (App Router) y TypeScript
+- Tailwind CSS 4 (tokens de marca en `app/globals.css`)
+- Framer Motion para transiciones (respeta `prefers-reduced-motion`)
+- Vercel Analytics y Microsoft Clarity con consentimiento (ver `docs/EVENTOS.md`)
 
----
-
-## 📦 Instalación
+## Desarrollo
 
 ```bash
-git clone https://github.com/TU_USUARIO/movelo-landing.git
-cd movelo-landing
 npm install
 npm run dev
 ```
 
----
+Otros comandos: `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 
-## 🔍 Estructura de carpetas
+Variables de entorno (opcionales), ver `.env.example`:
 
-```bash
-src/
-├── app/               # App Router pages
-│   ├── layout.tsx     # Layout global
-│   └── page.tsx       # Home page (landing)
-├── components/        # Componentes reutilizables
-│   ├── Hero.tsx
-│   ├── Features.tsx
-│   ├── Stats.tsx
-│   ├── CTA.tsx
-├── assets/            # Imágenes, logos, íconos
-├── styles/            # Tailwind config y globals
+| Variable | Uso |
+|---|---|
+| `NEXT_PUBLIC_CLARITY_ID` | ID del proyecto de Microsoft Clarity. Sin ella, Clarity no se carga. |
+
+## Estructura
+
+```
+app/
+  layout.tsx            Fuentes, metadatos, Analytics y aviso de consentimiento
+  page.tsx              Landing
+  pitch/page.tsx        Página para inversionistas
+  opengraph-image.tsx   Imagen para compartir (1200×630)
+  icon.svg              Favicon (isotipo de la ruta)
+components/
+  layout/               Navbar (con menú móvil) y Footer
+  sections/             Hero, Qué es, Beneficios, Cómo funciona, Contacto
+  ui/                   Logo, mockup de seguimiento, formulario, Reveal
+  consent/              Aviso de medición y carga de Clarity
+lib/
+  analytics.ts          track() y la lista de eventos
+  site.ts               Correo de contacto y URL del sitio
+docs/EVENTOS.md         Definición de eventos y configuración de medición
 ```
 
----
+## Marca
 
-## 📲 Secciones de la página
+- Azul `#003670`, amarillo `#FFBE00`, lima `#A9D800`
+- Títulos en Montserrat Bold, texto en Geist
+- Logo: isotipo de la ruta (`app/icon.svg`) + «Movelo» en Montserrat (`components/ui/Logo.tsx`)
 
-| Sección    | Descripción                                            |
-| ---------- | ------------------------------------------------------ |
-| `Hero`     | Logo, eslogan y llamado a la acción inicial            |
-| `Features` | Beneficios clave con animaciones                       |
-| `Stats`    | Métricas reales animadas (pedidos, tiempos, comercios) |
-| `CTA`      | Llamado final para registro, inversión o contacto      |
-| `Footer`   | Enlaces, redes, contacto rápido (WhatsApp / email)     |
+## Contacto
 
----
+El formulario no tiene backend: valida y abre el correo del usuario con el mensaje listo para **movelo.contacto@gmail.com**.
 
-## 🎨 Branding
+## Grabar la página
 
-- Azul oscuro: `#003670`
-- Amarillo Movelo: `#FFBE00`
-- Verde lima acción: `#A9D800`
-- Blanco puro: `#FFFFFF`
-
-> Tipografía recomendada: `Poppins` o `Manrope` (Google Fonts)
-
----
-
-## 🌐 Deployment
-
-```bash
-npm run build
-npm run start
-```
-
-En producción, se recomienda desplegar con [**Vercel**](https://vercel.com/), compatible con rutas dinámicas y SSR.
-
----
-
-## ✨ Contribuciones
-
-Si deseas colaborar en el diseño, desarrollo o integración de formularios externos (ej. Typeform, Hubspot, Airtable), haz un PR o contacta directamente a:
-
-**Jhoan Burbano**  
-📧 movelo.contacto@gmail.com  
-🌍 [www.movelo.co](https://www.movelo.co)
-
----
-
-## 🔐 Licencia
-
-Este proyecto es de código privado y está protegido como propiedad intelectual de Jhoan Burbano y Movelo SAS.
+`https://movelo-landing.vercel.app/?demo` oculta el aviso de consentimiento para grabar.

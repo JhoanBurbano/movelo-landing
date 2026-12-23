@@ -1,122 +1,72 @@
 'use client';
 
-import { motion, useAnimation } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect } from 'react';
-import dynamic from 'next/dynamic';
+import { motion } from 'framer-motion';
+import { LuArrowRight, LuBike, LuMessageCircle, LuRoute } from 'react-icons/lu';
+import TrackingMockup from '@/components/ui/TrackingMockup';
+import { track } from '@/lib/analytics';
 
-// Import the 3D Map component with client-side only rendering and no SSR
-const MoveloMapCanvas = dynamic(
-  () => import('@/components/3d/MoveloMap'),
-  { ssr: false }
-);
+const chips = [
+  { icon: LuBike, label: 'Repartidores cercanos' },
+  { icon: LuRoute, label: 'Rutas optimizadas' },
+  { icon: LuMessageCircle, label: 'Avisos por WhatsApp' },
+];
 
 export default function Hero() {
-  const mapControls = useAnimation();
-  
-  // Start map animations when component mounts
-  useEffect(() => {
-    mapControls.start({
-      scale: [1, 1.05, 1],
-      transition: {
-        duration: 5,
-        repeat: Infinity,
-        repeatType: "reverse",
-      }
-    });
-  }, [mapControls]);
-  
   return (
-    <section className="pt-24 pb-16 bg-movelo-blue text-white min-h-screen flex items-center">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          {/* Left content - Text */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-lg"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-6"
-            >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-                <motion.span 
-                  className="inline-block text-movelo-yellow"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  Entregas más rápidas,
-                </motion.span> <br />
-                <motion.span 
-                  className="inline-block text-white"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  negocios más libres.
-                </motion.span>
-              </h1>
-              <p className="text-lg md:text-xl mb-8 text-movelo-gray">
-                Conectamos pequeños comercios con repartidores cercanos, optimizamos rutas y reducimos costos de entrega.
-              </p>
-            </motion.div>
+    <section className="relative overflow-hidden bg-movelo-blue pb-20 pt-28 text-white md:pb-24 md:pt-36">
+      {/* Trama de calles, muy sutil */}
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[480px] w-[480px] rounded-full bg-[#0a4c94] opacity-60 blur-3xl" aria-hidden="true" />
 
-            {/* CTA Buttons */}
-            <motion.div 
-              className="flex flex-col sm:flex-row gap-4" 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link 
-                  href="#cta" 
-                  className="bg-movelo-yellow text-movelo-blue px-8 py-3 rounded-full font-bold text-lg inline-block text-center"
-                >
-                  Empieza gratis
-                </Link>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link 
-                  href="#about"
-                  className="border-2 border-movelo-gray text-movelo-gray px-8 py-3 rounded-full font-bold text-lg inline-block text-center hover:text-white hover:border-white transition"
-                >
-                  Descubre más
-                </Link>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+      <div className="container relative grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
+        <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/85">
+            <span className="h-2 w-2 rounded-full bg-movelo-lime" aria-hidden="true" />
+            Entregas locales para pequeños comercios
+          </p>
+          <h1 className="font-display text-[2.5rem] leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.75rem]">
+            <span className="text-movelo-yellow">Entregas más rápidas,</span>
+            <br />
+            negocios más libres.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
+            Movelo conecta tu negocio con repartidores cercanos, arma la mejor ruta y le avisa a tu cliente por WhatsApp. Sin
+            depender de las grandes apps ni de sus comisiones.
+          </p>
 
-          {/* Right content - 3D Map Visualization */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ 
-              duration: 0.8,
-              delay: 0.3,
-              type: "spring",
-              stiffness: 100
-            }}
-            className="relative w-full"
-          >
-            {/* Professional Three.js 3D Map Visualization */}
-            <div className="h-[500px] w-full rounded-2xl border border-movelo-blue/50 shadow-xl bg-movelo-blue" style={{ overflow: 'hidden' }}>
-              {/* Rendering the 3D map directly without nesting and with full dimensions */}
-              <MoveloMapCanvas />
-            </div>
-          </motion.div>
-        </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="#contacto"
+              className="btn btn-primary group text-base"
+              onClick={() => track('cta_principal_click', { ubicacion: 'hero' })}
+            >
+              Empieza gratis
+              <LuArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+            <Link href="#como-funciona" className="btn btn-ghost text-base">
+              Ver cómo funciona
+            </Link>
+          </div>
+
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/75">
+            {chips.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon className="h-4 w-4 text-movelo-yellow" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.div
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
+          className="relative"
+        >
+          <TrackingMockup />
+        </motion.div>
       </div>
     </section>
   );
