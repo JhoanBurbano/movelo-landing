@@ -1,88 +1,59 @@
 'use client';
 
 import Link from 'next/link';
-import { FaWhatsapp, FaEnvelope, FaInstagram } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { LuMail } from 'react-icons/lu';
+import Logo from '@/components/ui/Logo';
+import { CONTACT_EMAIL } from '@/lib/site';
+import { track } from '@/lib/analytics';
+import { HAS_CLARITY, openConsentSettings } from '@/components/consent/consent-store';
 
 export default function Footer() {
   return (
-    <footer className="bg-movelo-blue text-movelo-light py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-[#00203f] py-14 text-white/80">
+      <div className="container">
+        <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <h3 className="text-xl font-bold mb-4 text-movelo-yellow">Movelo</h3>
-            <p className="mb-4">
+            <Logo />
+            <p className="mt-4 max-w-xs leading-relaxed">
               La plataforma que conecta pequeños comercios con repartidores cercanos, optimiza rutas y reduce costos de entrega.
             </p>
-            <div className="flex space-x-4">
-              <motion.a 
-                href="https://wa.me/+573XXXXXXXXX"  
-                target="_blank" 
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.1 }}
-                className="text-movelo-yellow hover:text-movelo-lime transition"
-              >
-                <FaWhatsapp size={24} />
-              </motion.a>
-              <motion.a 
-                href="mailto:contacto@movelo.co" 
-                whileHover={{ scale: 1.1 }}
-                className="text-movelo-yellow hover:text-movelo-lime transition"
-              >
-                <FaEnvelope size={24} />
-              </motion.a>
-              <motion.a 
-                href="https://instagram.com/movelo.co" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.1 }}
-                className="text-movelo-yellow hover:text-movelo-lime transition"
-              >
-                <FaInstagram size={24} />
-              </motion.a>
+          </div>
+
+          <nav aria-label="Pie de página">
+            <h2 className="mb-4 font-display text-base text-white">Enlaces</h2>
+            <ul className="space-y-2.5">
+              <li><Link href="/#que-es" className="hover:text-movelo-yellow">¿Qué es Movelo?</Link></li>
+              <li><Link href="/#beneficios" className="hover:text-movelo-yellow">Beneficios</Link></li>
+              <li><Link href="/#como-funciona" className="hover:text-movelo-yellow">Cómo funciona</Link></li>
+              <li><Link href="/pitch" className="hover:text-movelo-yellow">Para inversionistas</Link></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="mb-4 font-display text-base text-white">Contacto</h2>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center gap-2 hover:text-movelo-yellow"
+              onClick={() => track('contacto_directo_click', { canal: 'email', ubicacion: 'footer' })}
+            >
+              <LuMail className="h-5 w-5 text-movelo-yellow" aria-hidden="true" />
+              {CONTACT_EMAIL}
+            </a>
+            <div className="mt-5">
+              <Link href="/#contacto" className="btn btn-primary px-5 py-2.5 text-sm">
+                Contáctanos
+              </Link>
             </div>
           </div>
-          
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-movelo-yellow">Enlaces</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/#about" className="hover:text-movelo-yellow transition">
-                  ¿Qué es Movelo?
-                </Link>
-              </li>
-              <li>
-                <Link href="/#benefits" className="hover:text-movelo-yellow transition">
-                  Beneficios
-                </Link>
-              </li>
-              <li>
-                <Link href="/#metrics" className="hover:text-movelo-yellow transition">
-                  Métricas
-                </Link>
-              </li>
-              <li>
-                <Link href="/pitch" className="hover:text-movelo-yellow transition">
-                  Para Inversionistas
-                </Link>
-              </li>
-            </ul>
-          </div>
-          
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-movelo-yellow">Contacto</h3>
-            <p className="mb-2">¿Quieres saber más?</p>
-            <Link 
-              href="/#cta" 
-              className="inline-block bg-movelo-yellow text-movelo-blue px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition mt-2"
-            >
-              Contáctanos
-            </Link>
-          </div>
         </div>
-        
-        <div className="border-t border-gray-700 mt-8 pt-8 text-center">
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Movelo. Todos los derechos reservados.</p>
+          {HAS_CLARITY && (
+          <button type="button" onClick={openConsentSettings} className="self-start underline-offset-4 hover:text-white hover:underline sm:self-auto">
+            Preferencias de medición
+          </button>
+          )}
         </div>
       </div>
     </footer>
