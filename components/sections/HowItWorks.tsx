@@ -27,7 +27,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="relative overflow-hidden bg-movelo-blue py-20 text-white md:py-28">
+    <section id="como-funciona" className="relative overflow-hidden bg-night py-20 text-white md:py-28">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="container relative">
         <SectionHeading
@@ -35,7 +35,7 @@ export default function HowItWorks() {
           eyebrow="Cómo funciona"
           title={
             <>
-              De tu mostrador a la puerta, <span className="text-movelo-yellow">en cuatro pasos</span>
+              De tu mostrador a la puerta, <span className="text-accent">en cuatro pasos</span>
             </>
           }
         />
@@ -49,7 +49,7 @@ export default function HowItWorks() {
               className="relative rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm"
             >
               <div className="mb-5 flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-movelo-yellow text-movelo-blue">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-night">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="font-display text-4xl text-white/15" aria-hidden="true">

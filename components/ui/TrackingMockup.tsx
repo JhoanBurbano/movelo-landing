@@ -23,35 +23,35 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
   return (
     <figure className="relative mx-auto w-full max-w-[320px]" aria-label="Vista de ejemplo: seguimiento de un pedido en Movelo">
       {/* Resplandor de fondo */}
-      <div className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-movelo-yellow/20 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
 
-      <div className="rounded-[2.4rem] border border-white/15 bg-[#0b1626] p-2.5 shadow-2xl shadow-black/40">
-        <div className="overflow-hidden rounded-[1.9rem] bg-white text-movelo-blue">
+      <div className="rounded-[2.4rem] border border-white/15 bg-night-deep p-2.5 shadow-2xl shadow-black/40">
+        <div className="overflow-hidden rounded-[1.9rem] bg-white text-night">
           {/* Barra superior */}
-          <div className="flex items-center justify-between bg-movelo-blue px-4 pb-3 pt-4 text-white">
+          <div className="flex items-center justify-between bg-night px-4 pb-3 pt-4 text-white">
             <div className="flex items-center gap-2">
               <LogoMark className="h-6 w-6" />
-              <span className="font-display text-sm">Movelo</span>
+              <span className="font-display text-sm tracking-[-0.03em]">movelo</span>
             </div>
             <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium">Pedido #0427</span>
           </div>
 
           {/* Mapa */}
-          <div className="relative h-[210px] bg-[#eef2f7]" aria-hidden="true">
+          <div className="relative h-[210px] bg-mist" aria-hidden="true">
             <svg viewBox="0 0 280 230" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
               {/* Manzanas */}
               {[0, 1, 2, 3, 4].map((r) =>
                 [0, 1, 2, 3, 4, 5].map((c) => (
-                  <rect key={`${r}-${c}`} x={8 + c * 46} y={6 + r * 46} width="38" height="38" rx="5" fill="#dde4ee" />
+                  <rect key={`${r}-${c}`} x={8 + c * 46} y={6 + r * 46} width="38" height="38" rx="5" fill="#E3E9F2" />
                 ))
               )}
-              <rect x="146" y="98" width="38" height="38" rx="5" fill="#d6ecb0" />
+              <rect x="146" y="98" width="38" height="38" rx="5" fill="#CDEFD9" />
               {/* Ruta completa */}
-              <path d={ROUTE} stroke="#003670" strokeOpacity="0.18" strokeWidth="7" fill="none" strokeLinecap="round" />
+              <path d={ROUTE} stroke="#1F48D1" strokeOpacity="0.18" strokeWidth="7" fill="none" strokeLinecap="round" />
               {/* Tramo recorrido */}
               <motion.path
                 d={ROUTE}
-                stroke="#FFBE00"
+                stroke="#1F48D1"
                 strokeWidth="5"
                 fill="none"
                 strokeLinecap="round"
@@ -60,10 +60,10 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
                 transition={{ duration: 1.1, ease: 'easeOut' }}
               />
               {/* Origen: comercio */}
-              <circle cx="48" cy="196" r="9" fill="#003670" />
-              <circle cx="48" cy="196" r="3.5" fill="#FFBE00" />
+              <circle cx="48" cy="196" r="9" fill="#0B1B3F" />
+              <circle cx="48" cy="196" r="3.5" fill="#35D0EE" />
               {/* Destino: cliente */}
-              <circle cx="236" cy="52" r="9" fill="#A9D800" stroke="#fff" strokeWidth="2.5" />
+              <circle cx="236" cy="52" r="9" fill="#35D0EE" stroke="#fff" strokeWidth="2.5" />
               {/* Repartidor, sobre el punto de la ruta al 62 % */}
               <motion.g
                 initial={{ opacity: reduce ? 1 : 0 }}
@@ -71,13 +71,13 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
                 transition={{ duration: 0.3, delay: reduce ? 0 : 0.9 }}
               >
                 {!reduce && (
-                  <circle cx="158" cy="99.5" r="17" fill="#FFBE00" opacity="0.35">
+                  <circle cx="158" cy="99.5" r="17" fill="#1F48D1" opacity="0.35">
                     <animate attributeName="r" values="15;24;15" dur="2s" repeatCount="indefinite" />
                     <animate attributeName="opacity" values="0.45;0;0.45" dur="2s" repeatCount="indefinite" />
                   </circle>
                 )}
-                <circle cx="158" cy="99.5" r="16" fill="#003670" stroke="#fff" strokeWidth="4" />
-                <LuBike x="149" y="90.5" width="18" height="18" color="#FFBE00" />
+                <circle cx="158" cy="99.5" r="16" fill="#1F48D1" stroke="#fff" strokeWidth="4" />
+                <LuBike x="149" y="90.5" width="18" height="18" color="#FFFFFF" />
               </motion.g>
             </svg>
 
@@ -85,7 +85,7 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
               <LuStore className="h-3.5 w-3.5" /> Panadería del barrio
             </div>
             <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold shadow">
-              <LuMapPin className="h-3.5 w-3.5 text-[#5f7d00]" /> Tu dirección
+              <LuMapPin className="h-3.5 w-3.5 text-success" /> Tu dirección
             </div>
           </div>
 
@@ -96,7 +96,7 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
                 <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Estado</p>
                 <p className="font-display text-lg leading-tight">Tu pedido va en camino</p>
               </div>
-              <span className="whitespace-nowrap rounded-full bg-movelo-yellow px-2.5 py-1 text-xs font-bold">En ruta</span>
+              <span className="whitespace-nowrap rounded-full bg-accent px-2.5 py-1 text-xs font-bold">En ruta</span>
             </div>
 
             {!compact && (
@@ -105,10 +105,10 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
                   <li key={s.label} className="space-y-1">
                     <span
                       className={`block h-1.5 rounded-full ${
-                        s.done ? 'bg-movelo-blue' : s.current ? 'bg-movelo-yellow' : 'bg-slate-200'
+                        s.done ? 'bg-brand' : s.current ? 'bg-accent' : 'bg-slate-200'
                       }`}
                     />
-                    <span className={`block text-[10px] leading-tight ${s.done || s.current ? 'text-movelo-blue' : 'text-slate-500'}`}>
+                    <span className={`block text-[10px] leading-tight ${s.done || s.current ? 'text-night' : 'text-slate-500'}`}>
                       {s.label}
                     </span>
                   </li>
@@ -116,8 +116,8 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
               </ol>
             )}
 
-            <div className="flex items-start gap-2.5 rounded-2xl bg-[#e9f9ee] p-3">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1f9d55] text-white">
+            <div className="flex items-start gap-2.5 rounded-2xl bg-success-bg p-3">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success text-white">
                 <LuMessageCircle className="h-4 w-4" />
               </span>
               <p className="text-[12px] leading-snug text-slate-700">
@@ -127,7 +127,7 @@ export default function TrackingMockup({ compact = false }: { compact?: boolean 
             </div>
 
             <div className="flex items-center gap-2 text-[11px] text-slate-500">
-              <LuCheck className="h-3.5 w-3.5 text-[#5f7d00]" /> Sin descargar apps: el cliente sigue el pedido desde un enlace.
+              <LuCheck className="h-3.5 w-3.5 text-success" /> Sin descargar apps: el cliente sigue el pedido desde un enlace.
             </div>
           </div>
         </div>

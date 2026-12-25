@@ -9,7 +9,7 @@ import { HAS_CLARITY, openConsentSettings } from '@/components/consent/consent-s
 
 export default function Footer() {
   return (
-    <footer className="bg-[#00203f] py-14 text-white/80">
+    <footer className="bg-night-deep py-14 text-white/80">
       <div className="container">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
@@ -22,10 +22,10 @@ export default function Footer() {
           <nav aria-label="Pie de página">
             <h2 className="mb-4 font-display text-base text-white">Enlaces</h2>
             <ul className="space-y-2.5">
-              <li><Link href="/#que-es" className="hover:text-movelo-yellow">¿Qué es Movelo?</Link></li>
-              <li><Link href="/#beneficios" className="hover:text-movelo-yellow">Beneficios</Link></li>
-              <li><Link href="/#como-funciona" className="hover:text-movelo-yellow">Cómo funciona</Link></li>
-              <li><Link href="/pitch" className="hover:text-movelo-yellow">Para inversionistas</Link></li>
+              <li><Link href="/#que-es" className="hover:text-accent">¿Qué es Movelo?</Link></li>
+              <li><Link href="/#beneficios" className="hover:text-accent">Beneficios</Link></li>
+              <li><Link href="/#como-funciona" className="hover:text-accent">Cómo funciona</Link></li>
+              <li><Link href="/pitch" className="hover:text-accent">Para inversionistas</Link></li>
             </ul>
           </nav>
 
@@ -33,10 +33,10 @@ export default function Footer() {
             <h2 className="mb-4 font-display text-base text-white">Contacto</h2>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-2 hover:text-movelo-yellow"
+              className="inline-flex items-center gap-2 hover:text-accent"
               onClick={() => track('contacto_directo_click', { canal: 'email', ubicacion: 'footer' })}
             >
-              <LuMail className="h-5 w-5 text-movelo-yellow" aria-hidden="true" />
+              <LuMail className="h-5 w-5 text-accent" aria-hidden="true" />
               {CONTACT_EMAIL}
             </a>
             <div className="mt-5">

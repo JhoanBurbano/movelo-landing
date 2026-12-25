@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { LuArrowRight, LuBike, LuMessageCircle, LuRoute } from 'react-icons/lu';
+import { LuArrowRight, LuPlay, LuBike, LuMessageCircle, LuRoute } from 'react-icons/lu';
 import TrackingMockup from '@/components/ui/TrackingMockup';
 import { track } from '@/lib/analytics';
 
@@ -14,19 +14,19 @@ const chips = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-movelo-blue pb-20 pt-28 text-white md:pb-24 md:pt-36">
+    <section className="relative overflow-hidden bg-night pb-20 pt-28 text-white md:pb-24 md:pt-36">
       {/* Trama de calles, muy sutil */}
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-40 top-10 h-[480px] w-[480px] rounded-full bg-[#0a4c94] opacity-60 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[480px] w-[480px] rounded-full bg-brand opacity-60 blur-3xl" aria-hidden="true" />
 
       <div className="container relative grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
         <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/85">
-            <span className="h-2 w-2 rounded-full bg-movelo-lime" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             Entregas locales para pequeños comercios
           </p>
           <h1 className="font-display text-[2.5rem] leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.75rem]">
-            <span className="text-movelo-yellow">Entregas más rápidas,</span>
+            <span className="text-accent">Entregas más rápidas,</span>
             <br />
             negocios más libres.
           </h1>
@@ -44,19 +44,16 @@ export default function Hero() {
               Empieza gratis
               <LuArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
-            <Link
-              href="#como-funciona"
-              className="btn btn-ghost text-base"
-              onClick={() => track('como_funciona_click', { ubicacion: 'hero' })}
-            >
-              Ver cómo funciona
+            <Link href="/demo" className="btn btn-ghost text-base" onClick={() => track('demo_click', { ubicacion: 'hero' })}>
+              <LuPlay className="h-4 w-4" aria-hidden="true" />
+              Prueba la demo
             </Link>
           </div>
 
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/75">
             {chips.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-movelo-yellow" aria-hidden="true" />
+                <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
                 {label}
               </li>
             ))}

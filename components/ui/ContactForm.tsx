@@ -56,8 +56,8 @@ export default function ContactForm({ defaultPerfil = 'negocio', origen }: { def
 
   if (status === 'sent') {
     return (
-      <div role="status" className="rounded-2xl border border-[#cfe9a0] bg-[#f5fbe8] p-8 text-center text-movelo-blue">
-        <LuCircleCheck className="mx-auto mb-4 h-12 w-12 text-[#5f7d00]" aria-hidden="true" />
+      <div role="status" className="rounded-2xl border border-success/25 bg-success-bg p-8 text-center text-night">
+        <LuCircleCheck className="mx-auto mb-4 h-12 w-12 text-success" aria-hidden="true" />
         <h3 className="font-display text-2xl">Tu mensaje está listo</h3>
         <p className="mx-auto mt-2 max-w-md text-slate-600">
           Abrimos tu aplicación de correo con el mensaje escrito. Solo falta que lo envíes. Si no se abrió, escríbenos a{' '}
@@ -204,7 +204,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-[#b42318]">
+        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-error">
           <LuCircleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
           {error}
         </p>

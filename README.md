@@ -42,6 +42,7 @@ app/
   layout.tsx            Fuentes, metadatos, Analytics y aviso de consentimiento
   page.tsx              Landing
   pitch/page.tsx        Página para inversionistas
+  demo/page.tsx         Demo navegable con datos de ejemplo
   privacidad/page.tsx   Aviso de privacidad
   not-found.tsx         404 propia
   sitemap.ts, robots.ts SEO
@@ -62,6 +63,7 @@ docs/
   AUDITORIA-PRODUCTO.md Recorrido, fricciones y pendientes
   USABILIDAD.md         Heurísticas, accesibilidad y guion de prueba con usuarios
   RFM.md                Checklist de listo para mercado
+  MARCA.md              Marca: benchmark, paleta, tipografía, logo y voz
 ```
 
 ## Despliegue
@@ -70,9 +72,11 @@ El proyecto `movelo-landing` de Vercel está conectado a GitHub: cada PR genera 
 
 ## Marca
 
-- Azul `#003670`, amarillo `#FFBE00`, lima `#A9D800`
-- Títulos en Montserrat Bold, texto en Geist
-- Logo: isotipo de la ruta (`app/icon.svg`) + «Movelo» en Montserrat (`components/ui/Logo.tsx`)
+Sistema completo, benchmark y justificación en `docs/MARCA.md`.
+
+- Azul trayecto `#1F48D1`, Noche `#0B1B3F`, Cian pin `#35D0EE`, Arena `#FFF6EC` (tokens en `app/globals.css`)
+- Plus Jakarta Sans: ExtraBold en titulares, regular en texto
+- Logo: «m» de trazo continuo con punto de llegada (`app/icon.svg`, `components/ui/Logo.tsx`) + «movelo» en minúsculas
 
 ## Contacto
 
@@ -80,7 +84,7 @@ El formulario no tiene backend: valida y abre el correo del usuario con el mensa
 
 ## Demo
 
-No hay app pública todavía. La demo es la propia landing: el mockup del hero muestra el seguimiento del pedido y el formulario funciona de punta a punta (abre el correo con el mensaje listo).
+https://movelo-landing.vercel.app/demo: demo navegable con datos de ejemplo (`noindex`). Flujo de comercio (publicar un pedido, asignar repartidor, seguir la entrega con avisos de WhatsApp) y de repartidor (optimizar la ruta y completar paradas). La lógica y los datos de ejemplo están en `lib/demo.ts`.
 
 ## Grabar la página
 

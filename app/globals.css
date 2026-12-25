@@ -1,13 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-movelo-blue: #003670;
-  --color-movelo-yellow: #ffbe00;
-  --color-movelo-lime: #a9d800;
-  --color-movelo-light: #ffffff;
-  --color-movelo-gray: #eeeeee;
+  /* Marca Movelo: roles y contraste en docs/MARCA.md */
+  --color-brand: #1f48d1; /* Azul trayecto */
+  --color-brand-hover: #183bb0;
+  --color-night: #0b1b3f; /* Noche */
+  --color-night-deep: #071330;
+  --color-accent: #35d0ee; /* Cian pin: solo sobre oscuro o como relleno */
+  --color-accent-ink: #0b6e85; /* Cian para texto sobre claro */
+  --color-arena: #fff6ec;
+  --color-focus: #2a8bd8; /* anillo de foco: ≥ 3:1 sobre blanco y sobre Noche */
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-mist: #f5f7fb;
+  --color-success: #13795b;
+  --color-success-bg: #e6f5ee;
+  --color-warn: #a04e07;
+  --color-warn-bg: #fef2e2;
+  --color-error: #b4232a;
+  --color-error-bg: #fdecec;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -18,20 +32,20 @@
 
   body {
     background: #ffffff;
-    color: var(--color-movelo-blue);
+    color: var(--color-night);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-movelo-yellow);
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
   ::selection {
-    background: var(--color-movelo-yellow);
-    color: var(--color-movelo-blue);
+    background: var(--color-accent);
+    color: var(--color-night);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -62,8 +76,9 @@
   }
 
   .font-display {
-    font-family: var(--font-montserrat), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .skip-link {
@@ -72,8 +87,8 @@
     top: -4rem;
     z-index: 100;
     border-radius: 9999px;
-    background: var(--color-movelo-yellow);
-    color: var(--color-movelo-blue);
+    background: var(--color-accent);
+    color: var(--color-night);
     padding: 0.6rem 1.1rem;
     font-weight: 600;
     transition: top 0.2s;
@@ -103,19 +118,19 @@
     opacity: 0.7;
   }
   .btn-primary {
-    background: var(--color-movelo-yellow);
-    color: var(--color-movelo-blue);
-    box-shadow: 0 8px 24px -10px rgb(255 190 0 / 0.7);
+    background: var(--color-accent);
+    color: var(--color-night);
+    box-shadow: 0 8px 24px -10px rgb(53 208 238 / 0.55);
   }
   .btn-primary:hover {
-    background: #ffcb33;
+    background: #6ddcf2;
   }
   .btn-dark {
-    background: var(--color-movelo-blue);
+    background: var(--color-brand);
     color: #fff;
   }
   .btn-dark:hover:not(:disabled) {
-    background: #0a4c94;
+    background: var(--color-brand-hover);
   }
   .btn-ghost {
     border: 2px solid rgb(255 255 255 / 0.35);
@@ -126,11 +141,11 @@
     background: rgb(255 255 255 / 0.06);
   }
   .btn-outline {
-    border: 2px solid rgb(0 54 112 / 0.2);
-    color: var(--color-movelo-blue);
+    border: 2px solid rgb(11 27 63 / 0.2);
+    color: var(--color-night);
   }
   .btn-outline:hover {
-    border-color: var(--color-movelo-blue);
+    border-color: var(--color-night);
   }
 
   .nav-link {
@@ -145,7 +160,7 @@
     bottom: -6px;
     height: 2px;
     border-radius: 2px;
-    background: var(--color-movelo-yellow);
+    background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
@@ -163,21 +178,21 @@
   /* Tarjetas */
   .card {
     border-radius: 1.25rem;
-    border: 1px solid rgb(0 54 112 / 0.08);
+    border: 1px solid rgb(11 27 63 / 0.08);
     background: #fff;
-    box-shadow: 0 1px 2px rgb(0 27 56 / 0.04), 0 12px 32px -18px rgb(0 27 56 / 0.25);
+    box-shadow: 0 1px 2px rgb(7 19 48 / 0.04), 0 12px 32px -18px rgb(7 19 48 / 0.25);
   }
   .card-hover {
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
   .card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgb(0 54 112 / 0.16);
-    box-shadow: 0 2px 4px rgb(0 27 56 / 0.05), 0 24px 44px -20px rgb(0 27 56 / 0.35);
+    border-color: rgb(11 27 63 / 0.16);
+    box-shadow: 0 2px 4px rgb(7 19 48 / 0.05), 0 24px 44px -20px rgb(7 19 48 / 0.35);
   }
 
   .text-highlight {
-    background: linear-gradient(transparent 62%, rgb(255 190 0 / 0.45) 62%);
+    background: linear-gradient(transparent 62%, rgb(53 208 238 / 0.4) 62%);
     padding-inline: 0.1em;
   }
 
@@ -196,7 +211,7 @@
     margin-bottom: 0.4rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--color-movelo-blue);
+    color: var(--color-night);
   }
   .input {
     display: block;
@@ -218,12 +233,12 @@
   }
   .input:focus {
     outline: none;
-    border-color: var(--color-movelo-blue);
-    box-shadow: 0 0 0 4px rgb(0 54 112 / 0.12);
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 4px rgb(31 72 209 / 0.15);
   }
   .input[aria-invalid="true"] {
-    border-color: #d92d20;
-    box-shadow: 0 0 0 4px rgb(217 45 32 / 0.1);
+    border-color: #b4232a;
+    box-shadow: 0 0 0 4px rgb(180 35 42 / 0.1);
   }
   .input:disabled {
     background: #f1f5f9;
@@ -249,12 +264,12 @@
     border-color: #94a3b8;
   }
   .choice:has(input:checked) {
-    border-color: var(--color-movelo-blue);
-    background: var(--color-movelo-blue);
+    border-color: var(--color-brand);
+    background: var(--color-brand);
     color: #fff;
   }
   .choice:has(input:focus-visible) {
-    outline: 3px solid var(--color-movelo-yellow);
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
 }

@@ -2,10 +2,10 @@
 
 Fecha: 25-dic-2026. RFM: alguien externo llega, entiende qué es, lo prueba y convierte (o pide una demo) sin ayuda, sin nada roto ni inventado.
 
-**Resultado: 10 de 11.** Pendiente: demo del producto (depende del dueño).
+**Resultado: 11 de 11** (desde el rediseño de marca y la demo, dic-2026). `/demo` tiene `noindex` a propósito (datos de ejemplo), por eso su SEO en Lighthouse baja a 66; las páginas públicas siguen en 100.
 
 - [x] **Propuesta de valor clara en la primera pantalla; un CTA principal funcional.** El hero dice qué es, para quién y por qué («sin depender de las grandes apps ni de sus comisiones»). «Empieza gratis» lleva al formulario, que abre un correo real (`movelo.contacto@gmail.com`). No hay enlaces a `#`, placeholders ni WhatsApp falso (se quitó en el PR #1). Evidencia: `components/sections/Hero.tsx`, `lib/contact.ts`, prueba `buildMailto` en `lib/__tests__/contact.test.ts`. Nota: confirmar con el dueño que «gratis» es cierto (fricción 4 de `docs/AUDITORIA-PRODUCTO.md`).
-- [ ] **Demo o prueba sin credenciales reales.** No hay app pública. La landing muestra un mockup del seguimiento y el formulario funciona de punta a punta, pero un comercio no puede probar el producto. **Pendiente del dueño**: publicar una demo (video, TestFlight, Expo o web) y enlazarla desde el hero y `/pitch`.
+- [x] **Demo o prueba sin credenciales reales.** `/demo` recorre los dos flujos del producto con datos de ejemplo: el comercio publica un pedido, se asigna el repartidor más cercano y sigue la entrega con los avisos de WhatsApp; el repartidor optimiza su ruta y completa las paradas (el modelo de rutas y paradas del MVP). Aviso «Demo con datos de ejemplo», `noindex`, sin cuentas ni datos reales. Enlazada desde el hero y el navbar. Evidencia: `app/demo/page.tsx`, `components/demo/DemoApp.tsx`, `lib/demo.ts` (con pruebas). El MVP de Expo no se publicó en web: depende de Firebase y de `react-native-maps`, que no funciona en web.
 - [x] **Sin métricas, testimonios, logos de clientes ni fechas inventadas o vencidas.** Se quitaron en el PR #1 (métricas, testimonios, tracción de `/pitch`). El año del pie de página se calcula. Evidencia: `app/page.tsx` (sin secciones de métricas ni testimonios), `app/pitch/page.tsx`.
 - [x] **Legal mínimo.** `/privacidad` describe el formulario (sin backend), Vercel Analytics (sin cookies) y Clarity (solo con permiso). Aviso de consentimiento para Clarity: listo, aparece cuando exista el ID. No hacen falta términos: no hay registro ni cobro. Evidencia: `app/privacidad/page.tsx`, `components/consent/ConsentManager.tsx`.
 - [x] **SEO y compartir.** Título y descripción por página, `og:image` de 1200×630 (`app/opengraph-image.tsx`), favicon (`app/icon.svg`), `sitemap.xml` y `robots.txt` (`app/sitemap.ts`, `app/robots.ts`), `canonical` en `/pitch` y `/privacidad`. Lighthouse SEO: 100.
@@ -27,7 +27,7 @@ Medido con Lighthouse 12 (móvil simulado) sobre https://movelo-landing.vercel.a
 
 ## Pendientes del dueño
 
-1. Publicar una demo del producto y enlazarla (único punto sin marcar).
+1. Cuando la app esté lista, enlazar la versión real (TestFlight, Expo o web) junto a la demo de `/demo`.
 2. Backend de formulario para no depender de `mailto:` (Resend, Formspree o similar; necesita cuenta).
 3. Confirmar si «Empieza gratis» es cierto; si no, cambiar el CTA a «Solicita una demo».
 4. Tracción real con fuente y fecha para `/pitch`.

@@ -69,7 +69,7 @@ export default function ConsentManager() {
           animate={{ y: 0 }}
           exit={{ y: 24, opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-5 text-movelo-blue shadow-2xl sm:inset-x-6 sm:bottom-6"
+          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-5 text-night shadow-2xl sm:inset-x-6 sm:bottom-6"
         >
           <h2 id="consent-title" className="font-display text-base">¿Nos ayudas a mejorar la página?</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
