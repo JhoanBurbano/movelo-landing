@@ -14,11 +14,11 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="contenido" className="relative flex min-h-[80vh] items-center overflow-hidden bg-movelo-blue pb-20 pt-32 text-white">
+      <main id="contenido" className="relative flex min-h-[80vh] items-center overflow-hidden bg-night pb-20 pt-32 text-white">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container relative max-w-xl text-center">
           <LogoMark className="mx-auto h-16 w-16" />
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-movelo-yellow">Error 404</p>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-accent">Error 404</p>
           <h1 className="mt-2 font-display text-3xl md:text-5xl">Esta ruta no lleva a ningún lado</h1>
           <p className="mt-4 text-lg text-white/80">La página que buscas no existe o cambió de dirección.</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">

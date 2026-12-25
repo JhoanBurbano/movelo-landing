@@ -19,7 +19,8 @@ Fecha: 25-dic-2026. Eventos definidos en `docs/EVENTOS.md`, enviados con `track(
 | KPI | Etapa | Definición y fórmula | Fuente | Frecuencia | Línea base |
 |---|---|---|---|---|---|
 | **Visitantes únicos** | Adquisición | Visitantes únicos de la semana en todas las páginas, separados por referencia (directo, portfolio, redes, buscadores). | Vercel Analytics → Visitors y Referrers | Semanal | Por medir (22-ene-2027) |
-| **Tasa de intención** | Activación | Visitantes con al menos un `cta_principal_click` o `como_funciona_click` ÷ visitantes únicos de `/`. | Eventos + páginas vistas | Semanal | Por medir (22-ene-2027) |
+| **Tasa de intención** | Activación | Visitantes con al menos un `cta_principal_click` o `demo_click` ÷ visitantes únicos de `/`. | Eventos + páginas vistas | Semanal | Por medir (22-ene-2027) |
+| **Activación de la demo** | Activación | Visitantes con `demo_completada` ÷ visitantes con `demo_iniciada`, por `perfil`. | Eventos | Semanal | Por medir (22-ene-2027) |
 | **Tasa de inicio del formulario** | Activación | Visitantes con `contacto_formulario_iniciado` ÷ visitantes únicos de la página del formulario (`/` o `/pitch`, según `origen`). | Eventos + páginas vistas | Semanal | Por medir (22-ene-2027) |
 | **Conversión del formulario** | Conversión | `contacto_formulario_enviado` ÷ `contacto_formulario_iniciado`, por `origen`. La diferencia es el abandono del formulario. | Eventos | Semanal | Por medir (22-ene-2027) |
 | **Entrega real del correo** | Conversión | Correos recibidos en el buzón ÷ `contacto_formulario_enviado`. Mide cuánto se pierde con el `mailto:` (fricción 2 de la auditoría). | Buzón + eventos | Mensual | Por medir (22-ene-2027) |

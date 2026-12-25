@@ -11,6 +11,7 @@ const links = [
   { href: '/#que-es', label: '¿Qué es Movelo?' },
   { href: '/#beneficios', label: 'Beneficios' },
   { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/demo', label: 'Demo' },
   { href: '/pitch', label: 'Inversionistas' },
 ];
 
@@ -37,7 +38,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? 'bg-movelo-blue/95 shadow-lg shadow-black/10 backdrop-blur' : 'bg-movelo-blue'
+        scrolled || open ? 'bg-night/95 shadow-lg shadow-black/10 backdrop-blur' : 'bg-night'
       }`}
     >
       <nav className="container flex h-16 items-center justify-between gap-4 md:h-20" aria-label="Principal">

@@ -56,13 +56,13 @@ export default function PitchPage() {
     <>
       <Navbar />
       <main id="contenido">
-        <section className="relative overflow-hidden bg-movelo-blue pb-20 pt-28 text-white md:pt-36">
+        <section className="relative overflow-hidden bg-night pb-20 pt-28 text-white md:pt-36">
           <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="container relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-movelo-yellow">Para inversionistas</p>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-accent">Para inversionistas</p>
               <h1 className="font-display text-[2.4rem] leading-[1.08] tracking-tight md:text-6xl">
-                Invierte en el futuro de la <span className="text-movelo-yellow">logística local</span>
+                Invierte en el futuro de la <span className="text-accent">logística local</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
                 Movelo quiere que cualquier negocio pequeño ofrezca domicilios profesionales sin entregar su margen a las
@@ -83,10 +83,10 @@ export default function PitchPage() {
             <ul className="grid gap-6 md:grid-cols-3">
               {problema.map(({ icon: Icon, title, text }, i) => (
                 <Reveal as="li" key={title} delay={i * 0.05} className="card p-7">
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-movelo-blue text-movelo-yellow">
+                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-night text-accent">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-lg text-movelo-blue">{title}</h3>
+                  <h3 className="font-display text-lg text-night">{title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
                 </Reveal>
               ))}
@@ -94,16 +94,16 @@ export default function PitchPage() {
           </div>
         </section>
 
-        <section className="bg-slate-50 py-20 md:py-28">
+        <section className="bg-arena py-20 md:py-28">
           <div className="container">
             <SectionHeading eyebrow="Modelo de negocio" title="Ingresos recurrentes, sin comisión por pedido" />
             <ul className="grid gap-6 md:grid-cols-3">
               {modelo.map(({ icon: Icon, title, text }, i) => (
                 <Reveal as="li" key={title} delay={i * 0.05} className="card card-hover p-7">
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-movelo-yellow text-movelo-blue">
+                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-night">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-lg text-movelo-blue">{title}</h3>
+                  <h3 className="font-display text-lg text-night">{title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
                 </Reveal>
               ))}

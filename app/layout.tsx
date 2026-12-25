@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist } from 'next/font/google';
 import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import Providers from '@/components/Providers';
@@ -7,17 +6,13 @@ import ConsentManager from '@/components/consent/ConsentManager';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-// Tipografía de la marca: Montserrat Bold (servida desde @fontsource, sin depender de Google en el build).
-// Solo el subconjunto latin: cubre el español completo (á, é, ñ, ¿, ¡). latin-ext era una segunda
-// fuente precargada que competía con el texto principal (LCP).
-const montserrat = localFont({
-  src: [{ path: '../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', weight: '700' }],
-  variable: '--font-montserrat',
+// Tipografía de la marca (docs/MARCA.md): Plus Jakarta Sans variable, una sola familia para
+// titulares (800) y texto (400–600). Servida desde @fontsource, sin depender de Google en el build.
+// Solo el subconjunto latin: cubre el español completo (á, é, ñ, ¿, ¡).
+const jakarta = localFont({
+  src: '../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+  weight: '200 800',
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -41,13 +36,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#003670',
+  themeColor: '#0B1B3F',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body className={`${geistSans.variable} ${montserrat.variable} antialiased`}>
+      <body className={`${jakarta.variable} antialiased`}>
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>

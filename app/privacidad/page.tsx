@@ -21,8 +21,8 @@ export default function PrivacidadPage() {
       <Navbar />
       <main id="contenido" className="bg-white pb-20 pt-32 text-slate-700 md:pt-40">
         <article className="container max-w-3xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-movelo-blue/70">Privacidad</p>
-          <h1 className="font-display text-3xl leading-tight text-movelo-blue md:text-5xl">Cómo tratamos tus datos</h1>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-night/70">Privacidad</p>
+          <h1 className="font-display text-3xl leading-tight text-night md:text-5xl">Cómo tratamos tus datos</h1>
           <p className="mt-6 text-lg leading-relaxed">
             Esta página explica qué información recoge el sitio de Movelo, para qué la usamos y cómo puedes cambiar tu decisión.
             Aplica a este sitio web; la aplicación de Movelo tendrá su propio aviso cuando esté disponible.
@@ -74,7 +74,7 @@ export default function PrivacidadPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="font-display text-xl text-movelo-blue md:text-2xl">{title}</h2>
+      <h2 className="font-display text-xl text-night md:text-2xl">{title}</h2>
       <div className="mt-3 space-y-3 leading-relaxed">{children}</div>
     </section>
   );

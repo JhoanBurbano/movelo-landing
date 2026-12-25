@@ -13,8 +13,10 @@ El código de los eventos está en `lib/analytics.ts`. La función `track()` env
 
 | Evento | Cuándo se dispara | Propiedades | Por qué importa |
 |---|---|---|---|
-| `cta_principal_click` | Clic en «Empieza gratis» o «Solicitar una demo» | `ubicacion`: `hero` · `navbar` · `menu_movil` · `beneficios` | Es el CTA principal. Mide qué ubicación lleva más gente al formulario. |
-| `como_funciona_click` | Clic en «Ver cómo funciona» del hero | `ubicacion`: `hero` | Intención de entender antes de convertir. Separa a quien explora de quien va directo al formulario. |
+| `cta_principal_click` | Clic en «Empieza gratis» o «Solicitar una demo» | `ubicacion`: `hero` · `navbar` · `menu_movil` · `beneficios` · `demo` | Es el CTA principal. Mide qué ubicación lleva más gente al formulario. |
+| `demo_click` | Clic en «Prueba la demo» del hero | `ubicacion`: `hero` | Intención de probar antes de convertir. Separa a quien explora de quien va directo al formulario. |
+| `demo_iniciada` | Primera acción dentro de la demo (`/demo`): «Pedir repartidor», «Optimizar ruta» o «Iniciar ruta». Una vez por perfil y carga de página. | `perfil`: `comercio` · `repartidor` | Activación: la persona usa el producto, aunque sea con datos de ejemplo. |
+| `demo_completada` | Llega al final del flujo: pedido entregado (comercio) o ruta completada (repartidor) | `perfil`: `comercio` · `repartidor` | La demo transmitió el flujo completo. |
 | `contacto_formulario_iniciado` | Primera vez que la persona enfoca cualquier campo del formulario (una vez por carga de página y formulario) | `origen`: `landing` · `pitch` | Paso intermedio del embudo: empezar a escribir. Permite medir abandono del formulario (iniciados que no se envían). |
 | `contacto_formulario_enviado` | El formulario de contacto pasa la validación y se abre el correo del usuario con el mensaje listo. Es el «registro» de la landing (no hay app para descargar ni backend de alta). | `origen`: `landing` · `pitch`; `perfil`: `negocio` · `repartidor` · `inversionista` | Conversión principal. Separa comercios, repartidores e inversionistas. |
 | `contacto_formulario_error` | Se intenta enviar con campos inválidos | `origen`; `campos`: lista separada por comas (`nombre,email,mensaje`) | Fricción del formulario: qué campo frena a la gente. |
@@ -24,7 +26,7 @@ El código de los eventos está en `lib/analytics.ts`. La función `track()` env
 ### Embudo sugerido
 
 1. Visita a `/` (página vista, automática)
-2. `cta_principal_click` (o `como_funciona_click` si primero explora)
+2. `cta_principal_click`, o `demo_click` → `demo_iniciada` → `demo_completada` si primero prueba
 3. `contacto_formulario_iniciado` con `origen = landing`
 4. `contacto_formulario_enviado` con `perfil = negocio`
 

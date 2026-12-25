@@ -46,9 +46,9 @@ export default function About() {
             {chips.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-movelo-blue"
+                className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-night"
               >
-                <Icon className="h-4 w-4 text-[#946d00]" aria-hidden="true" />
+                <Icon className="h-4 w-4 text-accent-ink" aria-hidden="true" />
                 {label}
               </li>
             ))}
@@ -58,10 +58,10 @@ export default function About() {
         <ul className="grid gap-6 md:grid-cols-3">
           {audiences.map(({ icon: Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i * 0.06} className="card p-7">
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-movelo-blue text-movelo-yellow">
+              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-night text-accent">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="font-display text-xl text-movelo-blue">{title}</h3>
+              <h3 className="font-display text-xl text-night">{title}</h3>
               <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
             </Reveal>
           ))}

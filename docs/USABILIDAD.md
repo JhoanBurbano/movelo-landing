@@ -48,7 +48,7 @@ Listo para correr. **No hay resultados todavía**: se llenan después de cada se
 | 1 | «Mira esta página 10 segundos. Ahora sin mirarla: ¿qué es y para quién es?» | Menciona entregas o domicilios **y** comercios o negocios pequeños. | 10 s de exposición |
 | 2 | «¿En qué se diferencia de la app que usas hoy?» | Menciona al menos uno: sin comisión por pedido, repartidores cercanos o aviso por WhatsApp. | < 1 min |
 | 3 | «Quieres probar Movelo en tu negocio. Haz lo que harías.» | Llega al formulario y lo deja listo para enviar (se abre el correo con el mensaje). | < 3 min |
-| 4 | «Antes de escribir, quieres saber cómo funciona el día a día. Encuéntralo.» | Llega a «Cómo funciona» y explica al menos 3 de los 4 pasos. | < 1 min |
+| 4 | «Antes de escribir, quieres ver cómo funciona el día a día. Pruébalo.» | Entra a la demo y completa el flujo de comercio hasta «Entregado». | < 2 min |
 | 5 | «¿Qué pasa con tus datos si llenas el formulario?» | Encuentra la página de privacidad o explica que se abre su correo. | < 1 min |
 
 **Qué anotar por tarea**: éxito (sí, con ayuda, no), tiempo, dónde dudó y citas textuales.

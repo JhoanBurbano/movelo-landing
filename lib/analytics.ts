@@ -6,7 +6,9 @@ import { track as vercelTrack } from '@vercel/analytics';
  */
 export type EventName =
   | 'cta_principal_click'
-  | 'como_funciona_click'
+  | 'demo_click'
+  | 'demo_iniciada'
+  | 'demo_completada'
   | 'contacto_formulario_iniciado'
   | 'contacto_formulario_enviado'
   | 'contacto_formulario_error'
