@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CLARITY_ID, HAS_CLARITY, onOpenConsentSettings, readConsent, writeConsent, type Consent } from './consent-store';
 
@@ -73,7 +74,11 @@ export default function ConsentManager() {
           <h2 id="consent-title" className="font-display text-base">¿Nos ayudas a mejorar la página?</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Con tu permiso usamos Microsoft Clarity para ver, de forma anónima, cómo se navega el sitio (clics y scroll). Si
-            no aceptas, no se carga. Puedes cambiarlo cuando quieras desde el pie de página.
+            no aceptas, no se carga. Puedes cambiarlo cuando quieras desde el pie de página.{' '}
+            <Link href="/privacidad" className="link">
+              Más detalles
+            </Link>
+            .
           </p>
           <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button type="button" className="btn btn-outline px-5 py-2.5 text-sm" onClick={() => decide('denied')}>

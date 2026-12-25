@@ -13,11 +13,10 @@ const geistSans = Geist({
 });
 
 // Tipografía de la marca: Montserrat Bold (servida desde @fontsource, sin depender de Google en el build).
+// Solo el subconjunto latin: cubre el español completo (á, é, ñ, ¿, ¡). latin-ext era una segunda
+// fuente precargada que competía con el texto principal (LCP).
 const montserrat = localFont({
-  src: [
-    { path: '../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', weight: '700' },
-    { path: '../node_modules/@fontsource/montserrat/files/montserrat-latin-ext-700-normal.woff2', weight: '700' },
-  ],
+  src: [{ path: '../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', weight: '700' }],
   variable: '--font-montserrat',
   display: 'swap',
 });

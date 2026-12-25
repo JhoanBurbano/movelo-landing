@@ -1,30 +1,11 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { LuCircleAlert, LuCircleCheck, LuLoaderCircle, LuSend } from 'react-icons/lu';
 import { CONTACT_EMAIL } from '@/lib/site';
 import { track } from '@/lib/analytics';
-
-type Perfil = 'negocio' | 'repartidor' | 'inversionista';
-
-const perfiles: { value: Perfil; label: string }[] = [
-  { value: 'negocio', label: 'Tengo un negocio' },
-  { value: 'repartidor', label: 'Soy repartidor' },
-  { value: 'inversionista', label: 'Quiero invertir' },
-];
-
-type Errors = Partial<Record<'nombre' | 'email' | 'mensaje', string>>;
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validate(data: { nombre: string; email: string; mensaje: string }): Errors {
-  const errors: Errors = {};
-  if (data.nombre.trim().length < 2) errors.nombre = 'Escribe tu nombre.';
-  if (!data.email.trim()) errors.email = 'Escribe tu correo.';
-  else if (!EMAIL_RE.test(data.email.trim())) errors.email = 'Revisa el correo: parece incompleto.';
-  if (data.mensaje.trim().length < 10) errors.mensaje = 'Cuéntanos un poco más (mínimo 10 caracteres).';
-  return errors;
-}
+import { PERFILES as perfiles, buildMailto, validateContact as validate, type ContactErrors as Errors, type Perfil } from '@/lib/contact';
 
 /**
  * Formulario de contacto. No hay backend: al enviar, valida y abre el correo del
@@ -36,6 +17,14 @@ export default function ContactForm({ defaultPerfil = 'negocio', origen }: { def
   const [values, setValues] = useState({ nombre: '', email: '', empresa: '', mensaje: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const started = useRef(false);
+
+  // Primera interacción con el formulario: mide cuánta gente empieza a escribir (activación).
+  const onStart = () => {
+    if (started.current) return;
+    started.current = true;
+    track('contacto_formulario_iniciado', { origen });
+  };
 
   const set = (key: keyof typeof values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
@@ -56,22 +45,11 @@ export default function ContactForm({ defaultPerfil = 'negocio', origen }: { def
     setStatus('sending');
     track('contacto_formulario_enviado', { origen, perfil });
 
-    const etiqueta = perfiles.find((p) => p.value === perfil)?.label ?? perfil;
-    const subject = `Movelo · ${etiqueta} · ${values.nombre.trim()}`;
-    const body = [
-      `Perfil: ${etiqueta}`,
-      `Nombre: ${values.nombre.trim()}`,
-      `Correo: ${values.email.trim()}`,
-      values.empresa.trim() ? `Negocio / empresa: ${values.empresa.trim()}` : null,
-      '',
-      values.mensaje.trim(),
-    ]
-      .filter((l) => l !== null)
-      .join('\n');
+    const href = buildMailto(perfil, values);
 
     // Un instante de "enviando" para que el cambio de estado se perciba.
     window.setTimeout(() => {
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
       setStatus('sent');
     }, 450);
   };
@@ -98,7 +76,7 @@ export default function ContactForm({ defaultPerfil = 'negocio', origen }: { def
   const sending = status === 'sending';
 
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-5" aria-describedby={`${id}-nota`}>
+    <form noValidate onSubmit={onSubmit} onFocus={onStart} className="space-y-5" aria-describedby={`${id}-nota`}>
       <fieldset>
         <legend className="field-label">¿Quién eres?</legend>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -183,7 +161,11 @@ export default function ContactForm({ defaultPerfil = 'negocio', origen }: { def
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p id={`${id}-nota`} className="text-sm text-slate-500">
-          Se abrirá tu correo con el mensaje listo para enviar.
+          Se abrirá tu correo con el mensaje listo para enviar. Lee nuestra{' '}
+          <Link href="/privacidad" className="link">
+            política de privacidad
+          </Link>
+          .
         </p>
         <button type="submit" className="btn btn-dark min-w-[11rem]" disabled={sending} aria-busy={sending}>
           {sending ? (
