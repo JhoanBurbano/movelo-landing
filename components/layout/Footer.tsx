@@ -49,11 +49,16 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Movelo. Todos los derechos reservados.</p>
-          {HAS_CLARITY && (
-          <button type="button" onClick={openConsentSettings} className="self-start underline-offset-4 hover:text-white hover:underline sm:self-auto">
-            Preferencias de medición
-          </button>
-          )}
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/privacidad" className="underline-offset-4 hover:text-white hover:underline">
+              Privacidad
+            </Link>
+            {HAS_CLARITY && (
+              <button type="button" onClick={openConsentSettings} className="underline-offset-4 hover:text-white hover:underline">
+                Preferencias de medición
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </footer>

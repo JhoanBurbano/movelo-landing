@@ -44,7 +44,11 @@ export default function Hero() {
               Empieza gratis
               <LuArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
-            <Link href="#como-funciona" className="btn btn-ghost text-base">
+            <Link
+              href="#como-funciona"
+              className="btn btn-ghost text-base"
+              onClick={() => track('como_funciona_click', { ubicacion: 'hero' })}
+            >
               Ver cómo funciona
             </Link>
           </div>
