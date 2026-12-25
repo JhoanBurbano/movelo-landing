@@ -20,8 +20,10 @@ Fecha: 25-dic-2026. RFM: alguien externo llega, entiende qué es, lo prueba y co
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| `/` | — | — | — | — | — | — |
-| `/pitch` | — | — | — | — | — | — |
+| `/` | 100 | 100 | 100 | 100 | 1,3 s | 0 |
+| `/pitch` | 100 | 100 | 100 | 100 | 1,3 s | 0 |
+
+Medido con Lighthouse 12 (móvil simulado) sobre https://movelo-landing.vercel.app tras el despliegue del PR #2. Consola sin errores en `/` y `/privacidad`.
 
 ## Pendientes del dueño
 

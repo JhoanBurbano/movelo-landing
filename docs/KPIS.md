@@ -36,10 +36,10 @@ No son metas de negocio: son mínimos que no se deben romper en ningún cambio.
 
 | Guardarraíl | Umbral | Cómo se mide | Estado al 25-dic-2026 |
 |---|---|---|---|
-| LCP | < 2,5 s (p75, móvil) | Vercel Speed Insights o Lighthouse móvil | Ver `docs/RFM.md` (Lighthouse en producción) |
+| LCP | < 2,5 s (p75, móvil) | Vercel Speed Insights o Lighthouse móvil | Lighthouse móvil en producción: 1,3 s en `/` y `/pitch` |
 | INP | < 200 ms (p75) | Vercel Speed Insights (datos de campo) | Por medir con tráfico real |
 | CLS | < 0,1 | Lighthouse y Speed Insights | 0 en `/` y `/pitch` |
-| Errores de consola | 0 | Navegador en producción | Ver `docs/RFM.md` |
+| Errores de consola | 0 | Navegador en producción | 0 en `/` y `/privacidad` |
 | Accesibilidad | Lighthouse ≥ 90 y sin fallos AA conocidos | Lighthouse + revisión de `docs/USABILIDAD.md` | 100 en `/` y `/pitch` |
 
 ## Limitaciones conocidas
